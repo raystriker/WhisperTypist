@@ -1,0 +1,37 @@
+# WhisperTypist Configuration File
+# Copy this file to config.yaml and customize as needed
+
+# Audio recording settings
+audio:
+  chunk_size: 1024           # Audio buffer size
+  channels: 2                # 1=mono, 2=stereo
+  sample_rate: 44100         # Sample rate in Hz (16000, 22050, 44100, 48000)
+  output_filename: output.wav # Temporary file for recordings
+
+# Speech transcription settings
+transcription:
+  model_name: openai/whisper-medium  # Whisper model to use
+  # Options: whisper-tiny, whisper-base, whisper-small, whisper-medium, whisper-large
+  device: null               # Device for model (cuda, cpu, mps) - null for auto-detect
+  chunk_length_s: 30         # Audio chunk length in seconds
+  batch_size: 24             # Number of chunks to process in parallel
+  cache_dir: null            # Model cache directory - null for default
+
+# Keyboard typing settings
+typing:
+  ydotool_path: ./ydotool    # Path to ydotool binary
+  timeout: 30                # Timeout in seconds for typing operations
+
+# User interface settings
+ui:
+  background_color: "#101216"        # Main window background
+  primary_button_color: "#007ACC"    # Start button color
+  secondary_button_color: "#D32F2F"  # Stop button color
+  text_color: "#FFFFFF"              # Text color
+  button_font_size: "50sp"           # Button font size
+
+# Logging settings
+logging:
+  level: INFO                # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  log_file: whispertypist.log # Log file path
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
