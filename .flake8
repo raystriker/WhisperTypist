@@ -1,0 +1,35 @@
+[flake8]
+# Match Black's line length
+max-line-length = 100
+extend-ignore =
+    # E203: whitespace before ':' (conflicts with Black)
+    E203,
+    # W503: line break before binary operator (conflicts with Black)
+    W503,
+    # E501: line too long (handled by Black)
+    E501
+
+exclude =
+    .git,
+    __pycache__,
+    .venv,
+    venv,
+    build,
+    dist,
+    *.egg-info,
+    .eggs,
+    .mypy_cache,
+    .pytest_cache,
+    .tox
+
+# Complexity
+max-complexity = 10
+
+# Docstring conventions
+docstring-convention = google
+
+per-file-ignores =
+    # __init__.py files can have unused imports
+    __init__.py:F401,F403
+    # Test files can have long lines and complex fixtures
+    test_*.py:E501,C901
