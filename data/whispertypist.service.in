@@ -1,0 +1,24 @@
+[Unit]
+Description=WhisperTypist Speech-to-Text Service
+Documentation=https://github.com/raystriker/WhisperTypist
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=dbus
+BusName=org.whispertypist.Service
+ExecStart=@bindir@/whispertypist-service
+Restart=on-failure
+RestartSec=5
+
+# Security hardening
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=read-only
+PrivateTmp=true
+
+# Allow access to audio devices and model cache
+ReadWritePaths=%h/.cache/huggingface %t
+
+[Install]
+WantedBy=graphical-session.target

@@ -1,0 +1,9 @@
+#!/usr/bin/env python3
+"""Launch the WhisperTypist D-Bus background service."""
+
+import sys
+
+from whispertypist.dbus_service import run_dbus_service
+
+if __name__ == "__main__":
+    sys.exit(run_dbus_service())

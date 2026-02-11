@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  IBus component descriptor for WhisperTypist.
+  Installed to /usr/share/ibus/component/ so ibus-daemon auto-discovers it.
+-->
+<component>
+  <name>org.whispertypist.IBus</name>
+  <description>WhisperTypist Speech-to-Text</description>
+  <exec>/usr/libexec/whispertypist-ibus-engine</exec>
+  <version>2.0.0</version>
+  <author>WhisperTypist Contributors</author>
+  <license>MIT</license>
+  <homepage>https://github.com/raystriker/WhisperTypist</homepage>
+  <textdomain>whispertypist</textdomain>
+  <engines>
+    <engine>
+      <name>whispertypist</name>
+      <longname>WhisperTypist</longname>
+      <description>Speech-to-text via OpenAI Whisper</description>
+      <language>other</language>
+      <license>MIT</license>
+      <author>WhisperTypist Contributors</author>
+      <icon>org.whispertypist.WhisperTypist</icon>
+      <layout>default</layout>
+      <rank>0</rank>
+      <symbol>WT</symbol>
+      <setup>/usr/bin/whispertypist-preferences</setup>
+    </engine>
+  </engines>
+</component>

@@ -1,0 +1,9 @@
+{
+  "uuid": "whispertypist@whispertypist.org",
+  "name": "WhisperTypist",
+  "description": "Panel indicator for WhisperTypist speech-to-text. Shows recording state and provides quick controls.",
+  "version": 1,
+  "shell-version": ["45", "46", "47", "48"],
+  "url": "https://github.com/raystriker/WhisperTypist",
+  "settings-schema": "org.whispertypist.Extension"
+}

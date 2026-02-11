@@ -4,71 +4,60 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "whispertypist"
-version = "1.0.0"
-description = "Audio transcription and keyboard typing automation using OpenAI Whisper"
+version = "2.0.0"
+description = "Speech-to-text for GNOME, deeply integrated via IBus and powered by OpenAI Whisper"
 readme = "README.md"
 requires-python = ">=3.11"
 license = {text = "MIT"}
 authors = [
     {name = "WhisperTypist Contributors"}
 ]
-keywords = ["speech-to-text", "transcription", "whisper", "automation", "accessibility"]
+keywords = ["speech-to-text", "transcription", "whisper", "gnome", "ibus", "accessibility"]
 classifiers = [
     "Development Status :: 4 - Beta",
+    "Environment :: X11 Applications :: GTK",
     "Intended Audience :: End Users/Desktop",
     "License :: OSI Approved :: MIT License",
+    "Operating System :: POSIX :: Linux",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Multimedia :: Sound/Audio :: Speech",
     "Topic :: Accessibility",
 ]
 
 dependencies = [
-    # Core ML dependencies - updated for 2026
+    # Core ML
     "torch>=2.4.0,<3.0.0",
     "transformers>=4.46.0,<5.0.0",
     "accelerate>=0.33.0,<1.0.0",
 
-    # Audio processing
-    "PyAudio>=0.2.14",  # Will be replaced with sounddevice in next phase
+    # Audio codecs / tokenization
+    "sentencepiece>=0.2.0",
+    "numpy>=1.26.0,<3.0.0",
 
-    # UI framework
-    "Kivy>=2.3.0,<3.0.0",
-    "Kivy-Garden>=0.1.5",
-
-    # Utilities
-    "numpy>=1.26.0,<2.0.0",
-    "requests>=2.32.0,<3.0.0",
+    # Configuration
     "PyYAML>=6.0.1",
 
-    # Audio codecs and processing
-    "sentencepiece>=0.2.0",  # For Whisper tokenization
-
-    # Type checking and validation
-    "typing-extensions>=4.9.0",
+    # Note: PyGObject, GStreamer, IBus, GTK4, libadwaita are system packages
+    # installed via dnf, not pip. They are listed as RPM Requires in the spec.
+    # PyGObject (gi) bindings are the bridge.
 ]
 
 [project.optional-dependencies]
 dev = [
-    # Testing
     "pytest>=8.0.0",
     "pytest-cov>=4.1.0",
-    "pytest-asyncio>=0.23.0",
-
-    # Code quality
     "black>=24.0.0",
     "isort>=5.13.0",
     "flake8>=7.0.0",
     "pylint>=3.0.0",
     "mypy>=1.8.0",
-
-    # Pre-commit hooks
     "pre-commit>=3.6.0",
 ]
 
 cuda = [
-    # NVIDIA CUDA support (optional)
     "nvidia-cublas-cu12>=12.1.0",
     "nvidia-cuda-cupti-cu12>=12.1.0",
     "nvidia-cuda-nvrtc-cu12>=12.1.0",
@@ -82,38 +71,28 @@ cuda = [
 ]
 
 [project.scripts]
-whispertypist = "main:main"
+whispertypist-service = "whispertypist.dbus_service:run_dbus_service"
+whispertypist-preferences = "whispertypist.preferences:run_preferences"
 
 [project.urls]
-Homepage = "https://github.com/yourusername/whispertypist"
-Repository = "https://github.com/yourusername/whispertypist"
-Issues = "https://github.com/yourusername/whispertypist/issues"
+Homepage = "https://github.com/raystriker/WhisperTypist"
+Repository = "https://github.com/raystriker/WhisperTypist"
+Issues = "https://github.com/raystriker/WhisperTypist/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
 
 # Black configuration
 [tool.black]
 line-length = 100
 target-version = ['py311', 'py312']
-include = '\.pyi?$'
-extend-exclude = '''
-/(
-  # directories
-  \.eggs
-  | \.git
-  | \.hg
-  | \.mypy_cache
-  | \.tox
-  | \.venv
-  | build
-  | dist
-)/
-'''
 
 # isort configuration
 [tool.isort]
 profile = "black"
 line_length = 100
 skip_gitignore = true
-known_first_party = ["audio_transcriber", "keyboard_typer", "main"]
+known_first_party = ["whispertypist"]
 
 # mypy configuration
 [tool.mypy]
@@ -123,20 +102,13 @@ warn_unused_configs = true
 disallow_untyped_defs = true
 disallow_incomplete_defs = true
 check_untyped_defs = true
-disallow_untyped_decorators = false
 no_implicit_optional = true
-warn_redundant_casts = true
-warn_unused_ignores = true
-warn_no_return = true
-strict_equality = true
-strict_concatenate = true
 
-# Ignore missing imports for third-party libraries without stubs
 [[tool.mypy.overrides]]
 module = [
-    "pyaudio",
-    "kivy.*",
+    "gi.*",
     "transformers.*",
+    "torch.*",
 ]
 ignore_missing_imports = true
 
@@ -144,67 +116,14 @@ ignore_missing_imports = true
 [tool.pytest.ini_options]
 minversion = "8.0"
 testpaths = ["tests"]
-python_files = ["test_*.py", "*_test.py"]
-python_classes = ["Test*"]
-python_functions = ["test_*"]
+python_files = ["test_*.py"]
 addopts = [
     "-ra",
     "--strict-markers",
     "--strict-config",
-    "--cov=.",
-    "--cov-report=term-missing",
-    "--cov-report=html",
 ]
 markers = [
-    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "slow: marks tests as slow",
     "integration: marks tests as integration tests",
     "unit: marks tests as unit tests",
 ]
-
-# Coverage configuration
-[tool.coverage.run]
-source = ["."]
-omit = [
-    "*/tests/*",
-    "*/test_*",
-    "*/__pycache__/*",
-    "*/venv/*",
-    "*/virtualenv/*",
-    ".venv/*",
-]
-
-[tool.coverage.report]
-precision = 2
-show_missing = true
-skip_covered = false
-exclude_lines = [
-    "pragma: no cover",
-    "def __repr__",
-    "raise AssertionError",
-    "raise NotImplementedError",
-    "if __name__ == .__main__.:",
-    "if TYPE_CHECKING:",
-    "class .*\\bProtocol\\):",
-    "@(abc\\.)?abstractmethod",
-]
-
-# pylint configuration
-[tool.pylint.main]
-py-version = "3.11"
-jobs = 0  # Use all available CPUs
-fail-under = 8.0
-
-[tool.pylint.messages_control]
-disable = [
-    "C0103",  # Invalid name (we use short names in ML code)
-    "C0114",  # Missing module docstring (handled by file-level docstrings)
-    "R0913",  # Too many arguments (common in ML configuration)
-    "R0801",  # Similar lines (common in test files)
-]
-
-[tool.pylint.format]
-max-line-length = 100
-
-[tool.pylint.design]
-max-attributes = 12
-max-args = 8

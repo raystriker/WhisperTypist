@@ -1,0 +1,9 @@
+#!/usr/bin/env python3
+"""Launch the WhisperTypist IBus engine."""
+
+import sys
+
+from whispertypist.ibus_engine import run_ibus_engine
+
+if __name__ == "__main__":
+    sys.exit(run_ibus_engine())

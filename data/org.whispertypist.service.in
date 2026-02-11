@@ -1,0 +1,3 @@
+[D-BUS Service]
+Name=org.whispertypist.Service
+Exec=@bindir@/whispertypist-service

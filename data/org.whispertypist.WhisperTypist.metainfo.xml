@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.whispertypist.WhisperTypist</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>WhisperTypist</name>
+  <summary>Speech-to-text for GNOME via OpenAI Whisper</summary>
+  <description>
+    <p>
+      WhisperTypist transcribes your speech and types it directly into any
+      application. It integrates with GNOME through IBus (the standard input
+      method framework), so transcribed text appears at your cursor — no hacks,
+      no sudo, works natively on Wayland.
+    </p>
+    <p>Features:</p>
+    <ul>
+      <li>Local speech recognition using OpenAI Whisper (no cloud required)</li>
+      <li>IBus integration — works in every GTK/Qt application on Wayland and X11</li>
+      <li>GNOME Shell panel indicator with recording status</li>
+      <li>PipeWire audio capture via GStreamer</li>
+      <li>Multiple Whisper model sizes (tiny to large-v3)</li>
+      <li>Auto-detect or manually set spoken language</li>
+      <li>GPU acceleration (CUDA) when available</li>
+    </ul>
+  </description>
+  <url type="homepage">https://github.com/raystriker/WhisperTypist</url>
+  <url type="bugtracker">https://github.com/raystriker/WhisperTypist/issues</url>
+  <developer id="org.whispertypist">
+    <name>WhisperTypist Contributors</name>
+  </developer>
+  <launchable type="desktop-id">org.whispertypist.WhisperTypist.desktop</launchable>
+  <provides>
+    <binary>whispertypist-service</binary>
+    <binary>whispertypist-preferences</binary>
+    <binary>whispertypist-ibus-engine</binary>
+  </provides>
+  <requires>
+    <id>org.freedesktop.IBus</id>
+  </requires>
+  <content_rating type="oars-1.1" />
+  <releases>
+    <release version="2.0.0" date="2026-02-11">
+      <description>
+        <p>Major rewrite for GNOME integration:</p>
+        <ul>
+          <li>IBus input method engine replaces ydotool</li>
+          <li>GStreamer/PipeWire audio capture replaces PyAudio</li>
+          <li>GTK4/libadwaita preferences UI replaces Kivy</li>
+          <li>D-Bus service for background operation</li>
+          <li>GNOME Shell extension for panel indicator</li>
+          <li>systemd user service for automatic startup</li>
+        </ul>
+      </description>
+    </release>
+  </releases>
+</component>

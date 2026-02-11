@@ -1,0 +1,12 @@
+/* WhisperTypist GNOME Shell Extension styles */
+
+/* Pulsing animation when recording */
+@keyframes whispertypist-pulse {
+    0%   { color: inherit; }
+    50%  { color: #e01b24; }
+    100% { color: inherit; }
+}
+
+.whispertypist-recording {
+    animation: whispertypist-pulse 1.5s ease-in-out infinite;
+}

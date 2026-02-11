@@ -1,0 +1,11 @@
+[Desktop Entry]
+Name=WhisperTypist
+Comment=Speech-to-text for GNOME, powered by OpenAI Whisper
+Exec=whispertypist-preferences
+Icon=org.whispertypist.WhisperTypist
+Terminal=false
+Type=Application
+Categories=Utility;Accessibility;Audio;
+Keywords=speech;voice;dictation;transcription;whisper;stt;
+StartupNotify=true
+X-GNOME-UsesNotifications=true

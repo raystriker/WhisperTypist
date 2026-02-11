@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.whispertypist.WhisperTypist" path="/org/whispertypist/">
+    <key name="model-name" type="s">
+      <default>'openai/whisper-medium'</default>
+      <summary>Whisper model name</summary>
+      <description>HuggingFace model identifier for the Whisper model.</description>
+    </key>
+    <key name="language" type="s">
+      <default>''</default>
+      <summary>Spoken language</summary>
+      <description>Language code (e.g. 'en', 'es'). Empty for auto-detect.</description>
+    </key>
+    <key name="sample-rate" type="i">
+      <default>16000</default>
+      <summary>Audio sample rate</summary>
+      <description>Sample rate in Hz for audio recording. 16000 is optimal for Whisper.</description>
+    </key>
+    <key name="device" type="s">
+      <default>''</default>
+      <summary>Compute device</summary>
+      <description>PyTorch device for inference. Empty for auto-detect (cuda > mps > cpu).</description>
+    </key>
+  </schema>
+</schemalist>
